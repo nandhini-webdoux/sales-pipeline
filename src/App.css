@@ -1,0 +1,614 @@
+
+/* ==============================
+   Main Application
+================================ */
+
+h1 {
+  color: #087f70;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #354b45;
+}
+
+/* ==============================
+   Toolbar - Filter and Reset
+================================ */
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.owner-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.owner-filter label {
+  color: #354b45;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.owner-filter select {
+  padding: 10px 14px;
+  border: 1px solid #cbdcd7;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #354b45;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.reset-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #087f70;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background: #06685d;
+}
+
+/* ==============================
+   Main Board - Horizontal Scroll
+================================ */
+
+.board {
+  display: flex;
+  gap: 18px;
+  padding: 20px 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  align-items: flex-start;
+  min-height: 500px;
+}
+
+/* ==============================
+   Individual Columns
+================================ */
+
+.column {
+  flex: 0 0 290px;
+  min-width: 290px;
+  height: 400px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #f4f9f8;
+  border: 1px solid #dcece8;
+  border-radius: 12px;
+  padding: 14px;
+
+  transition: background 0.2s ease;
+}
+
+.column-over {
+  background: #e0f3ef;
+  border: 2px dashed #087f70;
+}
+
+/* ==============================
+   Column Header
+================================ */
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dcece8;
+}
+
+.column-header h2 {
+  margin: 0;
+  color: #087f70;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.column-header span {
+  background: #d9eee9;
+  color: #087f70;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ==============================
+   Column Actions
+================================ */
+
+.column-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.add-lead-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 7px;
+  background: #087f70;
+  color: white;
+  font-size: 21px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-lead-btn:hover {
+  background: #06685d;
+}
+
+/* ==============================
+   Column Body - Vertical Scroll
+================================ */
+
+.column-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 4px;
+}
+
+/* Scrollbar styling */
+
+.column-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.column-body::-webkit-scrollbar-track {
+  background: #edf5f2;
+  border-radius: 10px;
+}
+
+.column-body::-webkit-scrollbar-thumb {
+  background: #a8ccc2;
+  border-radius: 10px;
+}
+
+.column-body::-webkit-scrollbar-thumb:hover {
+  background: #087f70;
+}
+
+/* ==============================
+   Lead Card
+================================ */
+
+.lead-card {
+  position: relative;
+  flex-shrink: 0;
+
+  background: #ffffff;
+  border: 1px solid #e1ebe8;
+  border-radius: 10px;
+  padding: 14px;
+
+  cursor: grab;
+
+  box-shadow: 0 2px 6px rgba(8, 127, 112, 0.06);
+
+  transition: box-shadow 0.2s ease,
+              transform 0.2s ease;
+}
+
+.lead-card:hover {
+  box-shadow: 0 5px 14px rgba(8, 127, 112, 0.12);
+}
+
+.lead-card:active {
+  cursor: grabbing;
+}
+
+.lead-card h3 {
+  margin: 0 0 6px;
+  color: #243b36;
+  font-size: 15px;
+}
+
+.lead-info {
+  margin: 0 0 12px;
+  color: #788781;
+  font-size: 13px;
+}
+
+/* ==============================
+   Priority Badges
+================================ */
+
+.priority {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.priority.hot {
+  background: #ffe5e5;
+  color: #d93636;
+}
+
+.priority.warm {
+  background: #fff0d2;
+  color: #a66a00;
+}
+
+.priority.cold {
+  background: #e1edff;
+  color: #3568b8;
+}
+
+/* ==============================
+   Follow-up
+================================ */
+
+.follow-up {
+  margin: 2px 0 12px;
+  color: #687872;
+  font-size: 12px;
+}
+
+.follow-up.overdue {
+  color: #d93636;
+  font-weight: 600;
+}
+
+/* ==============================
+   Lead Footer
+================================ */
+
+.lead-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-top: 10px;
+  border-top: 1px solid #edf1ef;
+
+  color: #687872;
+  font-size: 11px;
+}
+
+/* ==============================
+   Won and Lost Cards
+================================ */
+
+.closed-card {
+  opacity: 0.6;
+  cursor: not-allowed !important;
+  background: #f5f6f6;
+}
+
+/* ==============================
+   Popup Overlay
+================================ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(20, 40, 35, 0.55);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  overflow-y: auto;
+}
+
+/* ==============================
+   Popup Box
+================================ */
+
+.modal {
+  width: 100%;
+  max-width: 420px;
+
+  max-height: 90vh;
+  overflow-y: auto;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+  padding: 28px;
+
+  border-radius: 14px;
+
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.modal h2 {
+  color: #087f70;
+  margin: 0 0 20px;
+  font-size: 22px;
+}
+
+.modal label {
+  display: block;
+  margin-bottom: 8px;
+
+  font-weight: 600;
+  color: #354b45;
+}
+
+.modal input,
+.modal textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 12px;
+
+  border: 1px solid #cbdcd7;
+  border-radius: 8px;
+
+  font-size: 14px;
+  margin-bottom: 14px;
+
+  font-family: inherit;
+}
+
+.modal textarea {
+  resize: vertical;
+}
+
+.modal input:focus,
+.modal textarea:focus {
+  outline: none;
+  border-color: #087f70;
+}
+
+.modal button {
+  padding: 10px 16px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #087f70;
+  color: white;
+
+  cursor: pointer;
+  margin-right: 10px;
+
+  font-weight: 600;
+}
+
+.modal button:hover {
+  background: #06685d;
+}
+
+.modal button[type="button"] {
+  background: #e8efed;
+  color: #354b45;
+}
+
+.modal button[type="button"]:hover {
+  background: #d9e5e1;
+}
+
+.modal .error {
+  color: #d93636;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+/* ==============================
+   Add Lead Form
+================================ */
+
+.lead-form {
+  width: 100%;
+}
+
+.lead-form h2 {
+  color: #087f70;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.lead-form label {
+  display: block;
+  margin: 10px 0 5px;
+
+  color: #354b45;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lead-form input,
+.lead-form select {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 11px 12px;
+
+  border: 1px solid #cbdcd7;
+  border-radius: 8px;
+
+  background-color: #ffffff;
+  color: #354b45;
+
+  font-size: 14px;
+  outline: none;
+}
+
+.lead-form input:focus,
+.lead-form select:focus {
+  border-color: #087f70;
+  box-shadow: 0 0 0 3px rgba(8, 127, 112, 0.1);
+}
+
+.lead-form select {
+  cursor: pointer;
+}
+
+/* ==============================
+   Add Lead Form Buttons
+================================ */
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+
+  position: sticky;
+  bottom: 0;
+
+  background: #ffffff;
+  padding-top: 10px;
+}
+
+.form-buttons button {
+  padding: 11px 18px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #087f70;
+  color: white;
+
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.form-buttons button:hover {
+  background: #06685d;
+}
+
+.form-buttons button[type="button"] {
+  background: #e8efed;
+  color: #354b45;
+}
+
+/* ==============================
+   Responsive Design
+================================ */
+
+@media (max-width: 600px) {
+  .toolbar {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .board {
+    padding: 12px 2px;
+  }
+
+  .column {
+    flex-basis: 270px;
+    min-width: 270px;
+    height: 550px;
+  }
+
+  .modal {
+    padding: 20px;
+  }
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 20px;
+  margin: 20px 0;
+  background: #ffffff;
+  border: 1px solid #dcece8;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(8, 127, 112, 0.05);
+}
+
+.total-leads {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.total-leads strong {
+  color: #087f70;
+}
+
+.owner-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reset-btn {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #087f70;
+  color: white;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background: #06695e;
+}
+.heading{
+    text-align: center;
+}
+
+/* Toast notification */
+.toast-message {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #087f70;
+  color: #ffffff;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  animation: toastSlide 0.3s ease;
+}
+
+@keyframes toastSlide {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
