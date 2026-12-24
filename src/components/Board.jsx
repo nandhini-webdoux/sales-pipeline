@@ -1,16 +1,19 @@
 
 import { useState, useRef, useEffect } from "react";
-import { DndContext } from "@dnd-kit/core";
+import { DndContext, DragOverlay } from "@dnd-kit/core";
 
 import Column from "./Column";
+import LeadCard from "./LeadCard";
 import WonModal from "./WonModal";
 import LostModal from "./LostModal";
 import LeadForm from "./LeadForm";
+import {createPortal} from "react-dom";
 
 function Board({ leads, setLeads }) {
   const [pendingLead, setPendingLead] = useState(null);
   const [addLeadStage, setAddLeadStage] = useState(null);
   const [toastMessage, setToastMessage] = useState("");
+  const [activeLead, setActiveLead] = useState(null);
 
   const toastTimer = useRef(null);
 
@@ -27,7 +30,6 @@ function Board({ leads, setLeads }) {
   const showToast = (message) => {
     setToastMessage(message);
 
-    // Clear previous timer if another notification appears
     if (toastTimer.current) {
       clearTimeout(toastTimer.current);
     }
@@ -65,9 +67,21 @@ function Board({ leads, setLeads }) {
     showToast(`Lead moved to ${newStage} stage`);
   };
 
+  // When dragging starts
+  const handleDragStart = (event) => {
+    const draggedLead = leads.find(
+      (lead) => lead.id === event.active.id
+    );
+
+    setActiveLead(draggedLead || null);
+  };
+
   // Handle drag and drop
   const handleDragEnd = (event) => {
     const { active, over } = event;
+
+    // Remove floating card after dragging
+    setActiveLead(null);
 
     if (!over) return;
 
@@ -96,10 +110,16 @@ function Board({ leads, setLeads }) {
         lead: draggedLead,
         newStage
       });
+
       return;
     }
 
     updateLeadStage(draggedLead.id, newStage);
+  };
+
+  // Handle cancelled drag
+  const handleDragCancel = () => {
+    setActiveLead(null);
   };
 
   // Confirm Won
@@ -158,7 +178,11 @@ function Board({ leads, setLeads }) {
       )}
 
       {/* Kanban Board */}
-      <DndContext onDragEnd={handleDragEnd}>
+      <DndContext
+        onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
+        onDragCancel={handleDragCancel}
+      >
         <div className="board">
           {stages.map((stage) => {
             const stageLeads = leads.filter(
@@ -175,6 +199,22 @@ function Board({ leads, setLeads }) {
             );
           })}
         </div>
+
+        {/* Floating Drag Overlay */}
+        {createPortal(
+  <DragOverlay
+    zIndex={10000}
+    dropAnimation={null}
+  >
+    {activeLead ? (
+      <LeadCard
+        lead={activeLead}
+        isOverlay={true}
+      />
+    ) : null}
+  </DragOverlay>,
+  document.body
+)}
       </DndContext>
 
       {/* Won Popup */}

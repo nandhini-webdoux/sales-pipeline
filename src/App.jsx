@@ -79,7 +79,7 @@ function App() {
       : leads.filter((lead) => lead.owner === selectedOwner);
 
   return (
-    <div>
+    <div className="dashboard-container">
       <h1 className="Heading">Mini Sales Pipeline Board</h1>
       <div className="toolbar">
       

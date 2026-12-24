@@ -7,7 +7,8 @@ function Column({ stage, leads, onAddClick }) {
     id: stage
   });
 
-  const isClosedStage = stage === "Won" || stage === "Lost";
+  const isClosedStage =
+    stage === "Won" || stage === "Lost";
 
   return (
     <div
@@ -35,7 +36,10 @@ function Column({ stage, leads, onAddClick }) {
 
       <div className="column-body">
         {leads.map((lead) => (
-          <LeadCard key={lead.id} lead={lead} />
+          <LeadCard
+            key={lead.id}
+            lead={lead}
+          />
         ))}
       </div>
     </div>

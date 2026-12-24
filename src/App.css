@@ -12,16 +12,64 @@ p {
   color: #354b45;
 }
 
+.heading {
+  text-align: center;
+}
+
 /* ==============================
-   Toolbar - Filter and Reset
+   Dashboard Container
+================================ */
+
+.dashboard-container {
+  width: 95%;
+  margin: 25px auto;
+  padding: 25px;
+  border: 2px solid #087f70;
+  border-radius: 16px;
+  background: #ffffff;
+
+  overflow-y: hidden;
+  overflow-x: hidden;
+
+  box-sizing: border-box;
+  box-shadow: 0 4px 15px rgba(8, 127, 112, 0.08);
+}
+
+.dashboard-container h1 {
+  text-align: center;
+  color: #087f70;
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* ==============================
+   Toolbar
 ================================ */
 
 .toolbar {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
-  gap: 12px;
-  margin: 20px 0;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 5px 16px;
+  margin: 10px 0;
+
+  background: #ffffff;
+  border: 1px solid #dcece8;
+  border-radius: 12px;
+
+  box-shadow: 0 3px 12px rgba(8, 127, 112, 0.05);
+}
+
+.total-leads {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.total-leads strong {
+  color: #087f70;
 }
 
 .owner-filter {
@@ -38,40 +86,50 @@ p {
 
 .owner-filter select {
   padding: 10px 14px;
+
   border: 1px solid #cbdcd7;
   border-radius: 8px;
+
   background: #ffffff;
   color: #354b45;
+
   cursor: pointer;
   font-size: 14px;
 }
 
 .reset-btn {
-  padding: 10px 18px;
+  padding: 9px 18px;
+
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
+
   background: #087f70;
   color: #ffffff;
-  font-weight: 600;
+
   cursor: pointer;
+  font-weight: 600;
 }
 
 .reset-btn:hover {
-  background: #06685d;
+  background: #06695e;
 }
 
 /* ==============================
-   Main Board - Horizontal Scroll
+   Main Board
 ================================ */
 
 .board {
   display: flex;
-  gap: 18px;
-  padding: 20px 4px;
+  gap: 12px;
+
+  padding: 5px 0;
+  margin: 0;
+
   overflow-x: auto;
-  overflow-y: hidden;
+  overflow-y: visible;
+
   align-items: flex-start;
-  min-height: 500px;
+  min-height: 0;
 }
 
 /* ==============================
@@ -79,22 +137,35 @@ p {
 ================================ */
 
 .column {
+  position: relative;
+  z-index: 1;
+
   flex: 0 0 290px;
   min-width: 290px;
   height: 400px;
+
   box-sizing: border-box;
+  margin: 0;
 
   display: flex;
   flex-direction: column;
 
   background: #f4f9f8;
+
   border: 1px solid #dcece8;
   border-radius: 12px;
+
   padding: 14px;
 
   transition: background 0.2s ease;
 }
 
+/* Bring dragged card's parent column forward */
+.column.dragging-source {
+  z-index: 9999;
+}
+
+/* Highlight destination column */
 .column-over {
   background: #e0f3ef;
   border: 2px dashed #087f70;
@@ -108,15 +179,18 @@ p {
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   flex-shrink: 0;
 
   margin-bottom: 16px;
   padding-bottom: 12px;
+
   border-bottom: 1px solid #dcece8;
 }
 
 .column-header h2 {
   margin: 0;
+
   color: #087f70;
   font-size: 16px;
   font-weight: 700;
@@ -125,8 +199,11 @@ p {
 .column-header span {
   background: #d9eee9;
   color: #087f70;
+
   padding: 4px 10px;
+
   border-radius: 20px;
+
   font-size: 13px;
   font-weight: 600;
 }
@@ -144,10 +221,13 @@ p {
 .add-lead-btn {
   width: 28px;
   height: 28px;
+
   border: none;
   border-radius: 7px;
+
   background: #087f70;
   color: white;
+
   font-size: 21px;
   cursor: pointer;
 
@@ -178,7 +258,7 @@ p {
   padding: 4px;
 }
 
-/* Scrollbar styling */
+/* Scrollbar Styling */
 
 .column-body::-webkit-scrollbar {
   width: 6px;
@@ -204,11 +284,15 @@ p {
 
 .lead-card {
   position: relative;
+  z-index: 1;
+
   flex-shrink: 0;
 
   background: #ffffff;
+
   border: 1px solid #e1ebe8;
   border-radius: 10px;
+
   padding: 14px;
 
   cursor: grab;
@@ -219,22 +303,28 @@ p {
               transform 0.2s ease;
 }
 
-.lead-card:hover {
-  box-shadow: 0 5px 14px rgba(8, 127, 112, 0.12);
-}
+/* Dragging Card - Bring Forward */
 
-.lead-card:active {
+.lead-card:active,
+.lead-card.dragging {
+  position: relative;
+  z-index: 10000;
+
   cursor: grabbing;
+
+  box-shadow: 0 12px 24px rgba(8, 127, 112, 0.2);
 }
 
 .lead-card h3 {
   margin: 0 0 6px;
+
   color: #243b36;
   font-size: 15px;
 }
 
 .lead-info {
   margin: 0 0 12px;
+
   color: #788781;
   font-size: 13px;
 }
@@ -245,10 +335,14 @@ p {
 
 .priority {
   display: inline-block;
+
   padding: 4px 9px;
+
   border-radius: 20px;
+
   font-size: 11px;
   font-weight: 700;
+
   margin-bottom: 10px;
 }
 
@@ -273,6 +367,7 @@ p {
 
 .follow-up {
   margin: 2px 0 12px;
+
   color: #687872;
   font-size: 12px;
 }
@@ -292,6 +387,7 @@ p {
   align-items: center;
 
   padding-top: 10px;
+
   border-top: 1px solid #edf1ef;
 
   color: #687872;
@@ -347,6 +443,7 @@ p {
   box-sizing: border-box;
 
   background: #ffffff;
+
   padding: 28px;
 
   border-radius: 14px;
@@ -356,12 +453,15 @@ p {
 
 .modal h2 {
   color: #087f70;
+
   margin: 0 0 20px;
+
   font-size: 22px;
 }
 
 .modal label {
   display: block;
+
   margin-bottom: 8px;
 
   font-weight: 600;
@@ -438,12 +538,14 @@ p {
 
 .lead-form h2 {
   color: #087f70;
+
   margin-top: 0;
   margin-bottom: 12px;
 }
 
 .lead-form label {
   display: block;
+
   margin: 10px 0 5px;
 
   color: #354b45;
@@ -471,6 +573,7 @@ p {
 .lead-form input:focus,
 .lead-form select:focus {
   border-color: #087f70;
+
   box-shadow: 0 0 0 3px rgba(8, 127, 112, 0.1);
 }
 
@@ -485,6 +588,7 @@ p {
 .form-buttons {
   display: flex;
   gap: 10px;
+
   margin-top: 20px;
 
   position: sticky;
@@ -517,6 +621,45 @@ p {
 }
 
 /* ==============================
+   Toast Notification
+================================ */
+
+.toast-message {
+  position: fixed;
+
+  top: 20px;
+  right: 20px;
+
+  background: #087f70;
+  color: #ffffff;
+
+  padding: 14px 22px;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  z-index: 10000;
+
+  animation: toastSlide 0.3s ease;
+}
+
+@keyframes toastSlide {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ==============================
    Responsive Design
 ================================ */
 
@@ -540,75 +683,27 @@ p {
     padding: 20px;
   }
 }
-.toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 16px 20px;
-  margin: 20px 0;
-  background: #ffffff;
-  border: 1px solid #dcece8;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(8, 127, 112, 0.05);
-}
 
-.total-leads {
-  margin: 0;
-  font-size: 16px;
-  color: #333;
-}
+/* ==============================
+   Drag Overlay - Always Front
+================================ */
 
-.total-leads strong {
-  color: #087f70;
-}
-
-.owner-filter {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.reset-btn {
-  padding: 9px 18px;
-  border: none;
-  border-radius: 6px;
-  background: #087f70;
-  color: white;
-  cursor: pointer;
-}
-
-.reset-btn:hover {
-  background: #06695e;
-}
-.heading{
-    text-align: center;
-}
-
-/* Toast notification */
-.toast-message {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  background: #087f70;
-  color: #ffffff;
-  padding: 14px 22px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+.drag-overlay-card {
+  position: relative;
   z-index: 10000;
-  animation: toastSlide 0.3s ease;
-}
 
-@keyframes toastSlide {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
+  width: 260px;
+  box-sizing: border-box;
 
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  background: #ffffff;
+  opacity: 1 !important;
+
+  cursor: grabbing;
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+
+  border: 1px solid #087f70;
+  border-radius: 10px;
+
+  pointer-events: none;
 }
